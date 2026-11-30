@@ -1,0 +1,50 @@
+{{define "content"}}
+{{with .Report}}
+<h1>Аналітика покупок</h1>
+<form method="get" action="/analytics" class="date-filter">
+  <label>Від <input type="date" name="from" value="{{.From}}" required></label>
+  <label>До <input type="date" name="to" value="{{.To}}" required></label>
+  <button>Показати</button>
+</form>
+<section aria-label="Показники за період" class="metrics">
+  <div><span>Оплачені замовлення</span><strong>{{.Count}}</strong></div>
+  <div><span>Середній чек</span><strong>{{if .Count}}{{.Average}} ₴{{else}}—{{end}}</strong></div>
+  <div><span>Медіанний чек</span><strong>{{if .Count}}{{.Median}} ₴{{else}}—{{end}}</strong></div>
+</section>
+{{if not .Count}}<p>У вибраному періоді ще немає оплачених замовлень.</p>{{end}}
+{{if .Count}}
+<h2>Популярність книг</h2>
+<table>
+  <thead><tr><th>Найпопулярніша книга</th><th>Продано, прим.</th></tr></thead>
+  <tbody>{{range .Popular}}<tr><td>{{.Title}}</td><td>{{.Copies}}</td></tr>{{end}}</tbody>
+</table>
+<h3>Що купували разом із лідерами</h3>
+<table>
+  <thead><tr><th>Книга</th><th>Найчастіші супутні книги</th><th>Спільних замовлень на пару</th></tr></thead>
+  <tbody>{{range .Related}}<tr><td>{{.Book.Title}}</td><td>{{range .Partners}}<div>{{.Title}}</div>{{else}}Спільних покупок немає{{end}}</td><td>{{.Orders}}</td></tr>{{end}}</tbody>
+</table>
+<h3>Найчастіші пари</h3>
+{{template "pairs" .Frequent}}
+<h3>Найрідкісніші пари</h3>
+{{template "pairs" .Rare}}
+{{end}}
+<h2>Покупки за днями</h2>
+<p>Календарні дні за київським часом.</p>
+<details><summary>Найменше замовлень за день · {{.MinCount}}</summary><p>{{.MinDates}}</p></details>
+<details><summary>Найбільше замовлень за день · {{.MaxCount}}</summary><p>{{.MaxDates}}</p></details>
+<table>
+  <thead><tr><th>Дата</th><th>Унікальні покупці, ос.</th><th>Оплачені замовлення, шт.</th></tr></thead>
+  <tbody>{{$max := .MaxCount}}{{range .Days}}<tr>
+    <th scope="row">{{.Date}}</th>
+    <td>{{.Buyers}} {{if $max}}<meter aria-label="Покупців" min="0" max="{{$max}}" value="{{.Buyers}}"></meter>{{end}}</td>
+    <td>{{.Orders}} {{if $max}}<meter aria-label="Замовлень" min="0" max="{{$max}}" value="{{.Orders}}"></meter>{{end}}</td>
+  </tr>{{end}}</tbody>
+</table>
+{{end}}
+{{end}}
+{{define "pairs"}}
+{{if .}}<table>
+  <thead><tr><th>Перша книга</th><th>Друга книга</th><th>Спільних замовлень</th></tr></thead>
+  <tbody>{{range .}}<tr><td>{{.First.Title}}</td><td>{{.Second.Title}}</td><td>{{.Orders}}</td></tr>{{end}}</tbody>
+</table>{{else}}<p>У цьому періоді різні книги ще не купували разом.</p>{{end}}
+{{end}}

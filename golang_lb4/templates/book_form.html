@@ -1,0 +1,7 @@
+{{define "content"}}<h1>Додати книгу</h1><form class="panel fields" method="post"><input type="hidden" name="csrf" value="{{.CSRF}}">
+<label>Назва<input name="title" maxlength="200" required></label>
+<label>Автор<input name="author" maxlength="150" required></label>
+<label>Категорія<select name="category" required><option value="">Оберіть категорію</option>{{range .Categories}}<option value="{{.ID}}">{{.Name}}</option>{{end}}</select></label>
+<label>Опис<textarea name="description" rows="4" required></textarea></label>
+<label>Ціна, грн<input name="price" inputmode="decimal" placeholder="450.00" required></label>
+<div class="actions"><button>Додати книгу</button><a href="/">Скасувати</a></div></form>{{end}}

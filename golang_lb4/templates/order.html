@@ -1,0 +1,33 @@
+{{define "content"}}
+<h1>Замовлення №{{.Order.ID}}</h1>
+<section class="panel">
+  <p class="status">{{status .Order.Status}}</p>
+  <ul class="lines">
+    {{range .Order.Items}}
+    <li>
+      <span>{{.Title}} × {{.Quantity}}<small>{{.UnitPrice}} грн за примірник</small></span>
+      <strong>{{.Subtotal}} грн</strong>
+    </li>
+    {{end}}
+  </ul>
+  <p class="total">Разом · {{.Order.Total}} грн</p>
+  {{if ne .Order.Status "paid"}}
+    {{if .Ready}}
+    <div class="actions">
+      <form method="post" action="/orders/{{.Order.ID}}/pay">
+        <input type="hidden" name="csrf" value="{{.CSRF}}">
+        <button>{{if eq .Order.Status "failed"}}Повторити оплату{{else}}Оплатити через LiqPay{{end}}</button>
+      </form>
+      {{if .Order.HasAttempt}}
+      <form method="post" action="/orders/{{.Order.ID}}/refresh">
+        <input type="hidden" name="csrf" value="{{.CSRF}}">
+        <button class="secondary">Перевірити статус</button>
+      </form>
+      {{end}}
+    </div>
+    {{else}}
+    <p class="notice">Тестову оплату LiqPay ще не налаштовано.</p>
+    {{end}}
+  {{end}}
+</section>
+{{end}}

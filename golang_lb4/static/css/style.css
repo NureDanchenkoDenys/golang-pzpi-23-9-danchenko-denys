@@ -1,0 +1,100 @@
+:root {
+  color-scheme: light;
+  --ink: #172e30;
+  --accent: #006451;
+  --line: #d0dbd5;
+  --paper: #fafbf8;
+  --muted: #4b615c;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+.wrap { max-width: 76rem; padding-inline: clamp(1rem,4vw,3.5rem); margin: auto }
+main { padding-block: clamp(1.8rem,4vw,4.5rem) 5rem }
+a { color: var(--accent); text-underline-offset: .22em }
+button, .button, input, select, textarea { font: inherit }
+button, .button {
+  display: inline-block; background: var(--accent); color: white; border: 1px solid transparent;
+  border-radius: .45rem; padding: .62rem 1rem; font-weight: 650; cursor: pointer; text-decoration: none
+}
+button:hover,.button:hover { filter: brightness(.89) }
+:focus-visible { outline: 3px solid #bf671a; outline-offset: 3px }
+.top { background: #fff; border-bottom: 1px solid var(--line) }
+.bar, nav, .heading, .actions, .inline, .buy, .summary, .date-filter {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 1rem
+}
+.bar { min-height: 4.7rem; justify-content: space-between; padding-block: .85rem }
+.brand { font: bold 2rem/1 Georgia, serif; color: var(--ink); display: inline-flex; align-items: center; gap: .65rem; text-decoration: none }
+.mark { width: 1.6rem; height: 1.8rem; border: 3px solid var(--accent); border-left: 7px double var(--accent); transform: rotate(-8deg); border-radius: .1rem .33rem .2rem .1rem }
+nav { gap: .65rem 1.3rem }
+nav a,.link { font-size: .95rem; font-weight: 600; color: var(--ink); text-decoration: none }
+.link { background: transparent; padding: .4rem 0; color: var(--accent); text-decoration: underline; text-underline-offset: .2rem }
+nav a:hover { text-decoration: underline }
+h1,h2,h3,.total { font-family: "Source Serif 4", Georgia, serif; line-height: 1.14; text-wrap: balance }
+h1 { margin: 0 0 1.7rem; font-size: clamp(2.35rem,5vw,4.1rem); letter-spacing: -.045em }
+h2 { font-size: 1.65rem }
+.heading { justify-content: space-between; margin-bottom: 1.65rem }
+.heading h1 { margin: 0 }
+.shelf { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: 1.45rem }
+.book { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: .7rem; background: white }
+.cover { --cloth: #13564c; --print: #a3d6b6; position: relative; isolation: isolate; overflow: hidden; background: var(--cloth); color: #fff; min-height: 12.5rem; padding: 1.7rem 2.1rem; border-left: .5rem double #ffffff4a; display: flex; align-items: flex-start }
+.book:nth-child(6n+2) .cover { --cloth: #34495f; --print: #b4cde8 }
+.book:nth-child(6n+3) .cover { --cloth: #823f39; --print: #ffb29b }
+.book:nth-child(6n+4) .cover { --cloth: #564166; --print: #d7b3e3 }
+.book:nth-child(6n+5) .cover { --cloth: #484f2e; --print: #cfd88d }
+.book:nth-child(6n) .cover { --cloth: #674327; --print: #eac697 }
+.cover-art { position: absolute; z-index: -1; right: -2.5rem; bottom: -6.8rem; height: 11rem; width: 11rem; border-radius: 50%; background: repeating-radial-gradient(circle,var(--print) 0 2px,transparent 3px 8px) }
+.book:nth-child(even) .cover-art { bottom: -7.5rem; border-radius: 0; transform: rotate(40deg); background: repeating-linear-gradient(90deg,var(--print) 0 2px,transparent 3px 8px) }
+.cover-type p { margin: 0 0 1rem; font-size: .95rem; color: #fffc }
+.cover-type h2 { margin: 0; font-size: clamp(1.7rem,3vw,2.3rem); overflow-wrap: anywhere }
+.details { display: flex; flex-direction: column; padding: 1.25rem; flex: 1 }
+.category { color: var(--accent); font-size: .88rem; font-weight: 700 }
+.description { color: var(--muted); margin: .5rem 0 1.5rem; overflow-wrap: anywhere }
+.buy { justify-content: space-between; margin-top: auto }
+.buy strong,.summary strong { font-size: 1.15rem; font-variant-numeric: tabular-nums }
+.manage { margin-top: 1rem; font-size: .9rem }
+.panel { border: 1px solid var(--line); padding: clamp(1.1rem,3vw,2rem); border-radius: .7rem; max-width: 42rem; background: white }
+.panel > :first-child { margin-top: 0 }
+.panel > :last-child { margin-bottom: 0 }
+.wide { max-width: none }
+.fields { display: grid; gap: 1.1rem; justify-items: start }
+label { display: grid; gap: .35rem; font-weight: 600; color: var(--ink) }
+.fields label,.fields .lines { width: 100% }
+input,select,textarea { border: 1px solid #9bada7; border-radius: .35rem; padding: .55rem .7rem; background: #fff; min-width: 0; color: var(--ink) }
+textarea { resize: vertical }
+.secondary { background: white; border-color: #90a79f; color: var(--accent) }
+.danger { background: #924638 }
+.notice,.status { background: #e3f1e9; color: #18543b; padding: .8rem 1rem; border-radius: .4rem }
+.status { width: fit-content; font-weight: bold }
+.cart-item { display: grid; grid-template-columns: 2fr 2fr 1fr auto; gap: 1rem; align-items: center; padding-block: 1rem; border-bottom: 1px solid var(--line) }
+.cart-item h2,.cart-item p { margin: .1rem 0 }
+.cart-item p,small { color: var(--muted) }
+.inline,.date-filter { align-items: flex-end }
+.qty { width: 5rem }
+.summary { margin-top: 1.5rem; justify-content: space-between }
+.lines { list-style: none; margin: .8rem 0; padding: 0 }
+.lines li { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--line) }
+.lines small { display: block }
+.lines strong { white-space: nowrap }
+.total { font-size: 1.65rem }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(12rem,1fr)); gap: 1rem; margin-block: 1.5rem 2rem }
+.metrics div { display: grid; background: #e6f0eb; border-radius: .55rem; padding: 1rem }
+.metrics strong { font: bold 2rem Georgia, serif }
+table { border-collapse: collapse; width: 100%; background: white; margin: 1rem 0 2rem }
+td,th { padding: .7rem; text-align: left; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
+thead { background: #e7ece8 }
+meter { width: min(55%,12rem); display: inline-block; margin-left: .4rem; accent-color: var(--accent) }
+details { margin: .5rem 0 }
+summary { cursor: pointer; color: var(--accent); font-weight: 600 }
+@media(max-width: 44rem) {
+  .bar { align-items: flex-start; flex-direction: column; gap: .7rem }
+  nav { gap: .45rem .9rem }
+  .cart-item { grid-template-columns: 1fr 1fr }
+  .cart-item > div { grid-column: span 2 }
+  .inline { flex-direction: column; align-items: flex-start }
+  th,td { padding: .45rem .3rem; font-size: .9rem }
+  meter { display: block; width: 80%; margin: .15rem 0 }
+}

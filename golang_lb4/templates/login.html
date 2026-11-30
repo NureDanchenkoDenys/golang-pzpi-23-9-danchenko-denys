@@ -1,0 +1,1 @@
+{{define "content"}}<h1>Вхід адміністратора</h1><form class="panel fields" method="post"><input type="hidden" name="csrf" value="{{.CSRF}}"><label>Ім’я користувача<input name="user" autocomplete="username" required></label><label>Пароль<input type="password" name="password" autocomplete="current-password" required></label><button>Увійти</button></form>{{end}}

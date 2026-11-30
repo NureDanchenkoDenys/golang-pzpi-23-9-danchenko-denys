@@ -1,0 +1,36 @@
+{{define "layout"}}
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · Літера</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Літера</a>
+      <nav aria-label="Головне меню">
+        <a href="/">Каталог</a>
+        <a href="/cart">Кошик{{if .Count}} ({{.Count}}){{end}}</a>
+        {{if .LastOrder}}<a href="/orders/{{.LastOrder}}">Моє замовлення</a>{{end}}
+        {{if .Admin}}
+          <a href="/analytics">Аналітика</a>
+          <form method="post" action="/admin/logout">
+            <input type="hidden" name="csrf" value="{{.CSRF}}">
+            <button class="link">Вийти</button>
+          </form>
+        {{else}}
+          <a href="/admin/login">Вхід адміністратора</a>
+        {{end}}
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {{if .Flash}}<p role="status" class="notice">{{.Flash}}</p>{{end}}
+    {{template "content" .}}
+  </main>
+</body>
+</html>
+{{end}}

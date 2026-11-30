@@ -1,0 +1,38 @@
+{{define "content"}}
+<h1>Кошик</h1>
+{{if .Basket.Items}}
+<div class="panel wide">
+  {{range .Basket.Items}}
+  <section class="cart-item">
+    <div>
+      <h2>{{.Title}}</h2>
+      {{if .Unavailable}}<p>Ця книга більше недоступна.</p>{{else}}<p>{{.UnitPrice}} грн за примірник</p>{{end}}
+    </div>
+    <form class="inline" method="post" action="/cart/{{.BookID}}/update">
+      <input type="hidden" name="csrf" value="{{$.CSRF}}">
+      <label>Кількість<input class="qty" type="number" name="quantity" min="1" max="99" value="{{.Quantity}}" required></label>
+      <button class="secondary">Оновити</button>
+    </form>
+    <strong>{{if not .Unavailable}}{{.Subtotal}} грн{{end}}</strong>
+    <form method="post" action="/cart/{{.BookID}}/remove">
+      <input type="hidden" name="csrf" value="{{$.CSRF}}">
+      <button class="link">Прибрати</button>
+    </form>
+  </section>
+  {{end}}
+  <div class="summary">
+    <strong>Разом · {{.Basket.Total}} грн</strong>
+    {{if .Basket.CanCheckout}}
+    <a class="button" href="/checkout">Оформити замовлення</a>
+    {{else}}
+    <p>Приберіть недоступні позиції або зменште суму до 99 999 999,99 грн.</p>
+    {{end}}
+  </div>
+</div>
+{{else}}
+<section class="panel">
+  <h2>Ваш кошик порожній</h2>
+  <a href="/">Вибрати книгу в каталозі</a>
+</section>
+{{end}}
+{{end}}
