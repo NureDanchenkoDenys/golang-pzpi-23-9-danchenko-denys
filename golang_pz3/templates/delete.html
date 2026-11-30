@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Видалення пам’ятки</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        dt { font-weight: bold; margin-top: 12px; }
+        dd { margin: 4px 0 0; }
+        button { padding: 8px 16px; }
+        .error { color: #a00; }
+    </style>
+</head>
+<body>
+    <h1>Видалення пам’ятки</h1>
+    <dl>
+        <dt>ID</dt><dd>{{.Monument.ID}}</dd>
+        <dt>Назва</dt><dd>{{.Monument.Name}}</dd>
+        <dt>Адреса</dt><dd>{{.Monument.Address}}</dd>
+    </dl>
+    {{if .Error}}
+    <p class="error" role="alert">{{.Error}}</p>
+    {{else}}
+    <p>Підтвердьте видалення цієї пам’ятки.</p>
+    <form method="POST" action="/monuments/delete?id={{.Monument.ID}}">
+        <input type="hidden" name="confirm" value="yes">
+        <button type="submit">Підтвердити видалення</button>
+    </form>
+    {{end}}
+    <p><a href="/">Повернутися до списку</a></p>
+</body>
+</html>

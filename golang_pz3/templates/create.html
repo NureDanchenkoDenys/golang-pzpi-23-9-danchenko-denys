@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Додавання пам’ятки</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        label { display: block; margin-top: 14px; }
+        input, select, textarea { box-sizing: border-box; width: 500px; max-width: 100%; padding: 6px; }
+        textarea { height: 100px; }
+        button { margin-top: 16px; padding: 8px 16px; }
+        .error { color: #a00; }
+    </style>
+</head>
+<body>
+    <h1>Додавання пам’ятки</h1>
+    <p><a href="/">До списку пам’яток</a></p>
+    {{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
+    <form method="POST" action="/monuments/create">
+        <label for="name">Назва *</label>
+        <input id="name" name="name" value="{{.Form.Name}}" maxlength="150" required>
+        <label for="address">Адреса *</label>
+        <input id="address" name="address" value="{{.Form.Address}}" maxlength="200" required>
+        <label for="built_year">Рік завершення будівництва</label>
+        <input id="built_year" name="built_year" type="number" min="1" step="1" value="{{.Form.BuiltYear}}">
+        <label for="district_id">Район *</label>
+        <select id="district_id" name="district_id" required>
+            <option value="">Виберіть район</option>
+            {{range .Options.Districts}}
+            <option value="{{.ID}}" {{if eq (printf "%d" .ID) $.Form.DistrictID}}selected{{end}}>{{.Name}}</option>
+            {{end}}
+        </select>
+        <label for="style_id">Стиль *</label>
+        <select id="style_id" name="style_id" required>
+            <option value="">Виберіть стиль</option>
+            {{range .Options.Styles}}
+            <option value="{{.ID}}" {{if eq (printf "%d" .ID) $.Form.StyleID}}selected{{end}}>{{.Name}}</option>
+            {{end}}
+        </select>
+        <label for="architect_id">Основний архітектор *</label>
+        <select id="architect_id" name="architect_id" required>
+            <option value="">Виберіть архітектора</option>
+            {{range .Options.Architects}}
+            <option value="{{.ID}}" {{if eq (printf "%d" .ID) $.Form.ArchitectID}}selected{{end}}>{{.Name}}</option>
+            {{end}}
+        </select>
+        <label for="description">Опис</label>
+        <textarea id="description" name="description">{{.Form.Description}}</textarea>
+        <p>* – обов’язкові поля. Рік та опис можна залишити порожніми.</p>
+        <button type="submit">Зберегти</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{if .ID}}Редагування відвідування{{else}}Додавання відвідування{{end}}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        label { display: block; margin-top: 14px; }
+        input, select, textarea { box-sizing: border-box; width: 500px; max-width: 100%; padding: 6px; }
+        textarea { height: 100px; }
+        button { margin-top: 16px; padding: 8px 16px; }
+        .error { color: #a00; }
+    </style>
+</head>
+<body>
+    <h1>{{if .ID}}Редагування відвідування{{else}}Додавання відвідування{{end}}</h1>
+    <p><a href="/visits">До списку відвідувань</a></p>
+    {{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
+    <form method="POST" action="{{.Action}}">
+        <label for="monument_id">Пам’ятка *</label>
+        <select id="monument_id" name="monument_id" required>
+            <option value="">Виберіть пам’ятку</option>
+            {{range .Monuments}}
+            <option value="{{.ID}}" {{if eq (printf "%d" .ID) $.Form.MonumentID}}selected{{end}}>{{.Name}}</option>
+            {{end}}
+        </select>
+        <label for="visit_date">Дата відвідування *</label>
+        <input id="visit_date" name="visit_date" type="date" min="1000-01-01" max="9999-12-31" value="{{.Form.VisitDate}}" required>
+        <label for="notes">Примітка</label>
+        <textarea id="notes" name="notes">{{.Form.Notes}}</textarea>
+        <p>* – обов’язкові поля. Примітку можна залишити порожньою.</p>
+        <button type="submit">Зберегти</button>
+    </form>
+</body>
+</html>

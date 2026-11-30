@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Аналітика пам’яток</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 24px; }
+        th, td { border: 1px solid #777; padding: 8px; text-align: left; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+    <h1>Аналітика архітектурних пам’яток</h1>
+    <p><a href="/">Пам’ятки</a> | <a href="/districts">Райони</a> | <a href="/styles">Стилі</a> | <a href="/architects">Архітектори</a> | <a href="/visits">Відвідування</a> | <a href="/analytics">Аналітика</a></p>
+    <h2>Загальні кількості</h2>
+    <table>
+        <thead><tr><th>Пам’ятки</th><th>Райони</th><th>Стилі</th><th>Архітектори</th><th>Відвідування</th></tr></thead>
+        <tbody><tr><td>{{.Totals.Monuments}}</td><td>{{.Totals.Districts}}</td><td>{{.Totals.Styles}}</td><td>{{.Totals.Architects}}</td><td>{{.Totals.Visits}}</td></tr></tbody>
+    </table>
+    <h2>Кількість пам’яток за районами</h2>
+    <table>
+        <thead><tr><th>Район</th><th>Кількість пам’яток</th></tr></thead>
+        <tbody>
+            {{range .ByDistrict}}<tr><td>{{.Name}}</td><td>{{.Count}}</td></tr>
+            {{else}}<tr><td colspan="2">Районів у базі немає.</td></tr>{{end}}
+        </tbody>
+    </table>
+    <h2>Кількість пам’яток за стилями</h2>
+    <table>
+        <thead><tr><th>Стиль</th><th>Кількість пам’яток</th></tr></thead>
+        <tbody>
+            {{range .ByStyle}}<tr><td>{{.Name}}</td><td>{{.Count}}</td></tr>
+            {{else}}<tr><td colspan="2">Стилів у базі немає.</td></tr>{{end}}
+        </tbody>
+    </table>
+    <h2>Рейтинг пам’яток за відвідуваннями</h2>
+    <p>Показано кількість зареєстрованих відвідувань кожної пам’ятки.</p>
+    <table>
+        <thead><tr><th>ID</th><th>Пам’ятка</th><th>Кількість відвідувань</th></tr></thead>
+        <tbody>
+            {{range .Ranking}}<tr><td>{{.ID}}</td><td>{{.Name}}</td><td>{{.Count}}</td></tr>
+            {{else}}<tr><td colspan="3">Пам’яток у базі немає.</td></tr>{{end}}
+        </tbody>
+    </table>
+    <h2>Найбільша кількість відвідувань</h2>
+    <ul>
+        {{range .MostVisited}}<li>{{.Name}} (ID {{.ID}}) – {{.Count}}</li>
+        {{else}}<li>Пам’яток у базі немає.</li>{{end}}
+    </ul>
+    <h2>Найменша кількість відвідувань</h2>
+    <ul>
+        {{range .LeastVisited}}<li>{{.Name}} (ID {{.ID}}) – {{.Count}}</li>
+        {{else}}<li>Пам’яток у базі немає.</li>{{end}}
+    </ul>
+</body>
+</html>

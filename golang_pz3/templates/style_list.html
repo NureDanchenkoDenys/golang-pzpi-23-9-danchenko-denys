@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Архітектурні стилі</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #777; padding: 8px; text-align: left; vertical-align: top; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+    <h1>Архітектурні стилі</h1>
+    <p><a href="/">Пам’ятки</a> | <a href="/districts">Райони</a> | <a href="/styles">Стилі</a> | <a href="/architects">Архітектори</a> | <a href="/visits">Відвідування</a> | <a href="/analytics">Аналітика</a></p>
+ <p><a href="/styles/create">Додати стиль</a></p>
+    <table>
+        <thead><tr><th>ID</th><th>Назва</th><th>Опис</th><th>Дії</th></tr></thead>
+        <tbody>
+            {{range .}}
+            <tr>
+                <td>{{.ID}}</td>
+                <td>{{.Name}}</td>
+                <td>{{if .Description}}{{.Description}}{{else}}Не вказано{{end}}</td>
+                <td>
+                    <a href="/styles/edit?id={{.ID}}">Редагувати</a><br>
+                    <a href="/styles/delete?id={{.ID}}">Видалити</a>
+                </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="4">Стилів у базі ще немає.</td></tr>
+            {{end}}
+        </tbody>
+    </table>
+</body>
+</html>

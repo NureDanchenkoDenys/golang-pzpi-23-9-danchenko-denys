@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{if .ID}}Редагування архітектора{{else}}Додавання архітектора{{end}}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        label { display: block; margin-top: 14px; }
+        input, textarea { box-sizing: border-box; width: 500px; max-width: 100%; padding: 6px; }
+        textarea { height: 100px; }
+        button { margin-top: 16px; padding: 8px 16px; }
+        .error { color: #a00; }
+    </style>
+</head>
+<body>
+    <h1>{{if .ID}}Редагування архітектора{{else}}Додавання архітектора{{end}}</h1>
+    <p><a href="/architects">До списку архітекторів</a></p>
+    {{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
+    <form method="POST" action="{{.Action}}">
+        <label for="full_name">ПІБ *</label>
+        <input id="full_name" name="full_name" value="{{.Form.FullName}}" maxlength="150" required>
+        <label for="birth_year">Рік народження</label>
+ <input id="birth_year" name="birth_year" type="number" min="1" step="1" value="{{.Form.BirthYear}}">
+ <label for="biography">Біографія</label>
+        <textarea id="biography" name="biography">{{.Form.Biography}}</textarea>
+        <p>* – обов’язкове поле. Рік і біографію можна залишити порожніми.</p>
+        <button type="submit">Зберегти</button>
+    </form>
+</body>
+</html>

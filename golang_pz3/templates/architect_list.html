@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Архітектори</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #777; padding: 8px; text-align: left; vertical-align: top; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+    <h1>Архітектори</h1>
+    <p><a href="/">Пам’ятки</a> | <a href="/districts">Райони</a> | <a href="/styles">Стилі</a> | <a href="/architects">Архітектори</a> | <a href="/visits">Відвідування</a> | <a href="/analytics">Аналітика</a></p>
+ <p><a href="/architects/create">Додати архітектора</a></p>
+    <table>
+        <thead><tr><th>ID</th><th>ПІБ</th><th>Рік народження</th><th>Біографія</th><th>Дії</th></tr></thead>
+        <tbody>
+            {{range .}}
+            <tr>
+                <td>{{.ID}}</td>
+                <td>{{.FullName}}</td>
+                <td>{{if .BirthYear}}{{.BirthYear}}{{else}}Не вказано{{end}}</td>
+ <td>{{if .Biography}}{{.Biography}}{{else}}Не вказано{{end}}</td>
+                <td>
+                    <a href="/architects/edit?id={{.ID}}">Редагувати</a><br>
+                    <a href="/architects/delete?id={{.ID}}">Видалити</a>
+                </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="5">Архітекторів у базі ще немає.</td></tr>
+            {{end}}
+        </tbody>
+    </table>
+</body>
+</html>

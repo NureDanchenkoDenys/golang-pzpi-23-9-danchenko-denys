@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Відвідування пам’яток</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #777; padding: 8px; text-align: left; vertical-align: top; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+    <h1>Відвідування пам’яток</h1>
+    <p><a href="/">Пам’ятки</a> | <a href="/districts">Райони</a> | <a href="/styles">Стилі</a> | <a href="/architects">Архітектори</a> | <a href="/analytics">Аналітика</a></p>
+    <p><a href="/visits/create">Додати відвідування</a></p>
+    <table>
+        <thead><tr><th>ID</th><th>Пам’ятка</th><th>Дата</th><th>Примітка</th><th>Дії</th></tr></thead>
+        <tbody>
+            {{range .}}
+            <tr>
+                <td>{{.ID}}</td>
+                <td>{{.MonumentName}}</td>
+                <td>{{.VisitDate.Format "02.01.2006"}}</td>
+                <td>{{if .Notes}}{{.Notes}}{{else}}Не вказано{{end}}</td>
+                <td><a href="/visits/edit?id={{.ID}}">Редагувати</a><br><a href="/visits/delete?id={{.ID}}">Видалити</a></td>
+            </tr>
+            {{else}}
+            <tr><td colspan="5">Відвідувань у базі ще немає.</td></tr>
+            {{end}}
+        </tbody>
+    </table>
+</body>
+</html>

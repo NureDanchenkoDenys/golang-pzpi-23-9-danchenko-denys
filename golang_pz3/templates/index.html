@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Архітектурні пам’ятки Харкова</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #777; padding: 8px; text-align: left; }
+        th { background: #eee; }
+        td { vertical-align: top; }
+    </style>
+</head>
+<body>
+    <h1>Архітектурні пам’ятки Харкова</h1>
+    <p><a href="/">Пам’ятки</a> | <a href="/districts">Райони</a> | <a href="/styles">Стилі</a> | <a href="/architects">Архітектори</a> | <a href="/visits">Відвідування</a> | <a href="/analytics">Аналітика</a></p>
+    <p><a href="/monuments/create">Додати пам’ятку</a></p>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Назва</th>
+                <th>Адреса</th>
+                <th>Рік завершення будівництва</th>
+                <th>Район</th>
+                <th>Стиль</th>
+                <th>Основний архітектор</th>
+                <th>Опис</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .}}
+            <tr>
+                <td>{{.ID}}</td>
+                <td>{{.Name}}</td>
+                <td>{{.Address}}</td>
+                <td>{{if .BuiltYear}}{{.BuiltYear}}{{else}}Не вказано{{end}}</td>
+                <td>{{.DistrictName}}</td>
+                <td>{{.StyleName}}</td>
+                <td>{{.ArchitectName}}</td>
+                <td>{{if .Description}}{{.Description}}{{else}}Не вказано{{end}}</td>
+                <td>
+                    <a href="/monuments/edit?id={{.ID}}">Редагувати</a><br>
+                    <a href="/monuments/delete?id={{.ID}}">Видалити</a>
+                </td>
+            </tr>
+            {{else}}
+            <tr><td colspan="9">Пам’яток у базі ще немає.</td></tr>
+            {{end}}
+        </tbody>
+    </table>
+</body>
+</html>

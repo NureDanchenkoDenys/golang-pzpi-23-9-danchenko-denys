@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{if .ID}}Редагування району{{else}}Додавання району{{end}}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        label { display: block; margin-top: 14px; }
+        input, textarea { box-sizing: border-box; width: 500px; max-width: 100%; padding: 6px; }
+        textarea { height: 100px; }
+        button { margin-top: 16px; padding: 8px 16px; }
+        .error { color: #a00; }
+    </style>
+</head>
+<body>
+    <h1>{{if .ID}}Редагування району{{else}}Додавання району{{end}}</h1>
+    <p><a href="/districts">До списку районів</a></p>
+    {{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
+    <form method="POST" action="{{.Action}}">
+        <label for="name">Назва *</label>
+        <input id="name" name="name" value="{{.Form.Name}}" maxlength="100" required>
+        <label for="description">Опис</label>
+        <textarea id="description" name="description">{{.Form.Description}}</textarea>
+        <p>* – обов’язкове поле. Опис можна залишити порожнім.</p>
+        <button type="submit">Зберегти</button>
+    </form>
+</body>
+</html>
