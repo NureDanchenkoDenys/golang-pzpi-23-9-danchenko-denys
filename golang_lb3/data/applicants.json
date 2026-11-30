@@ -1,0 +1,32 @@
+[
+    {
+        "full_name": "Мельник Іван Петрович",
+        "birth_year": 2007,
+        "exam_marks": [
+            180,
+            175,
+            190
+        ],
+        "certificate_average": 10.5
+    },
+    {
+        "full_name": "Бондаренко Марія Олександрівна",
+        "birth_year": 2007,
+        "exam_marks": [
+            175,
+            185,
+            180
+        ],
+        "certificate_average": 10.8
+    },
+    {
+        "full_name": "Шевченко Олег Андрійович",
+        "birth_year": 2007,
+        "exam_marks": [
+            160,
+            170,
+            175
+        ],
+        "certificate_average": 9.8
+    }
+]
